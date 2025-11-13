@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Cash-Out Strategy: Dividend vs. Asset Sale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F9FF; 
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-5px);
+        }
+        .stat-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #005082; 
+        }
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        .stat-positive {
+            color: #0077B6; 
+        }
+        .stat-negative {
+            color: #EF4444; 
+        }
+        .stat-neutral {
+            color: #00A1E4;
+        }
+        .header-title {
+            color: #005082;
+            font-weight: 900;
+            font-size: 2.25rem;
+            line-height: 1.2;
+        }
+        .header-subtitle {
+            color: #0077B6; 
+            font-size: 1.25rem;
+        }
+        .section-title {
+            color: #005082; 
+            font-weight: 700;
+            font-size: 1.875rem;
+        }
+        .card-title {
+            color: #005082; 
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .text-primary {
+            color: #0077B6; 
+        }
+        .text-secondary {
+            color: #005082; 
+        }
+        .bg-primary {
+            background-color: #0077B6; 
+        }
+        .bg-secondary {
+            background-color: #005082; 
+        }
+        .list-check {
+            color: #00A1E4; 
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        
+        <header class="text-center my-8 md:my-12">
+            <h1 class="header-title">One-Time Cash-Out Strategy Showdown</h1>
+            <p class="header-subtitle mt-2">Dividend vs. Asset Sale: A \$100,000 Comparison</p>
+            <p class="text-secondary max-w-3xl mx-auto mt-4">This is a strategic comparison for pulling a large, one-time sum from your corporation. This is <strong>not</strong> a replacement for your regular annual pay.</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <section class="stat-card p-6 md:p-8">
+                <h2 class="card-title mb-4 flex items-center">
+                    <span class="text-3xl mr-3">💰</span>
+                    Option 1: Take a \$100,000 Dividend
+                </h2>
+                <p class="text-secondary mb-6">A distribution of company <strong>profit</strong> that you've earned as an owner. The company pays this from its after-tax profits.</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="stat-title">Your Personal Tax Impact</h3>
+                        <p class="stat-number stat-negative">~\$15,500</p>
+                        <p class="text-secondary">This is <strong>taxable income</strong>. You will receive a T5 slip and must pay personal income tax on the full amount.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="stat-title">Your Company's Tax Impact</h3>
+                        <p class="stat-number stat-neutral">\$0</p>
+                        <p class="text-secondary">This provides <strong>no tax deduction</strong> for the company. The company gets zero tax savings from this payment.</p>
+                    </div>
+                    
+                    <hr class="my-6 border-gray-200">
+
+                    <div>
+                        <h3 class="stat-title">Your Net Cash-in-Pocket</h3>
+                        <p class="stat-number stat-positive">~\$84,500</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stat-card p-6 md:p-8 bg-secondary text-white">
+                <h2 class="card-title text-white mb-4 flex items-center">
+                    <span class="text-3xl mr-3">🛠️</span>
+                    Option 2: Sell \$100,000 of Personal Tools
+                </h2>
+                <p class="text-gray-200 mb-6">A <strong>reimbursement</strong> for the fair market value of personal assets (like tools or equipment) that you already own.</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="stat-title text-white">Your Personal Tax Impact</h3>
+                        <p class="stat-number text-white">\$0</p>
+                        <p class="text-gray-200">This is a <strong>100% tax-free</strong> return of capital. It is not income, so you pay no personal tax (assuming you sell the used tools for less than you originally paid).</p>
+                    </div>
+
+                    <div>
+                        <h3 class="stat-title text-white">Your Company's Tax Impact</h3>
+                        <p class="stat-number text-white">New Deduction</p>
+                        <p class="text-gray-200">This <strong>creates a new tax deduction</strong>. The company now owns a \$100,000 asset it can depreciate (claim CCA) for years, lowering its corporate tax bill.</p>
+                    </div>
+
+                    <hr class="my-6 border-blue-400">
+                    
+                    <div>
+                        <h3 class="stat-title text-white">Your Net Cash-in-Pocket</h3>
+                        <p class="stat-number text-white">\$100,000</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stat-card p-6 md:p-8 md:col-span-2">
+                <h2 class="section-title text-center mb-6">Head-to-Head: Net Cash in Your Pocket</h2>
+                <p class="text-secondary max-w-3xl mx-auto text-center mb-8">The most important metric is how much cash you keep after all taxes. The asset sale provides the full \$100,000, while the dividend is reduced by your personal tax bill.</p>
+                <div class="chart-container">
+                    <canvas id="cashComparisonChart"></canvas>
+                </div>
+            </section>
+
+            <section class="md:col-span-2 bg-white rounded-lg shadow-lg p-6 md:p-8 border-l-8 border-primary">
+                <h2 class="section-title mb-6">Conclusion: The Clear Winner & Mandatory Rules</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-secondary text-lg mb-4">For a <strong>one-time</strong> cash withdrawal, the <strong>Asset Sale (Option 2) is dramatically better.</strong></p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="list-check text-2xl leading-none">✅</span>
+                                <span class="text-secondary"><strong>You Pay \$0 Personal Tax</strong>, keeping the full \$100,000.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="list-check text-2xl leading-none">✅</span>
+                                <span class="text-secondary"><strong>The Company Gets a New Tax Deduction</strong>, saving it money on corporate taxes for years to come.</span>
+                            </li>
+                        </ul>
+                        <p class="text-secondary font-semibold mt-4">This strategy is a major win: you are not taxed personally, and the company gains a new tax-deductible asset.</p>
+                    </div>
+                    <div>
+                        <h3 class="card-title text-xl mb-4">Mandatory Rules for This Strategy:</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <strong class="text-primary w-8 text-center flex-shrink-0">1.</strong>
+                                <span class="text-secondary"><strong>Must be at Fair Market Value (FMV):</strong> You must be able to justify the \$100,000 price (e.g., with online ads for similar used equipment).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <strong class="text-primary w-8 text-center flex-shrink-0">2.</strong>
+                                <span class="text-secondary"><strong>Must Have a Paper Trail:</strong> You must create a formal <strong>Bill of Sale</strong> from you (as an individual) to the corporation, listing the assets.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <strong class="text-primary w-8 text-center flex-shrink-0">3.</strong>
+                                <span class="text-secondary"><strong>It's a One-Time Move:</strong> You can only sell your personal assets to the company once.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 p-6 rounded-lg bg-gray-200">
+            <p class="text-gray-700 font-semibold">Share this Comparison</p>
+            <div class="flex items-center justify-center space-x-4 my-4">
+                <a href="mailto:?subject=Business%20Owner%20Cash-Out%20Strategy&body=Check%20out%20this%20comparison%20between%20taking%20a%20dividend%20and%20selling%20assets%20to%20the%20company%3A%20YOUR_WEBSITE_URL_HERE" 
+                   title="Share via Email"
+                   class="inline-block bg-white p-3 rounded-full shadow-md hover:shadow-lg transition-shadow">
+                    <span class="text-2xl" aria-label="Email">📧</span>
+                </a>
+                <a href="https://twitter.com/intent/tweet?url=YOUR_WEBSITE_URL_HERE&text=Great%20visual%20guide%20on%20Dividend%20vs.%20Asset%20Sale%20for%20business%20owners%3A" 
+                   target="_blank" 
+                   title="Share on Twitter"
+                   class="inline-block bg-white p-3 rounded-full shadow-md hover:shadow-lg transition-shadow">
+                    <span class="text-2xl" aria-label="Twitter">🐦</span>
+                </a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url=YOUR_WEBSITE_URL_HERE&title=Business%20Owner%20Cash-Out%20Strategy&summary=A%20clear%20comparison%20of%20taking%20a%20dividend%20vs.%20selling%20personal%20assets%20to%20your%20company." 
+                   target="_blank" 
+                   title="Share on LinkedIn"
+                   class="inline-block bg-white p-3 rounded-full shadow-md hover:shadow-lg transition-shadow">
+                    <span class="text-2xl" aria-label="LinkedIn">🔗</span>
+                </a>
+            </div>
+
+            <p class="text-gray-700 font-semibold mt-8">Disclaimer</p>
+                    data: [84500, 100000],
+                    backgroundColor: [
+                        brilliantBlues.primary,
+                        brilliantBlues.dark
+                    ],
+                    borderColor: [
+                        brilliantBlues.secondary,
+                        brilliantBlues.secondary
+                    ],
+                    borderWidth: 1,
+                    borderRadius: 8,
+                }]
+            };
+
+            const chartConfig = {
+                type: 'bar',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + new Intl.NumberFormat().format(value);
+                                },
+                                color: '#005082', 
+                                font: {
+                                    weight: '600',
+                                    family: 'Inter, sans-serif'
+                                }
+                            },
+                            grid: {
+                                color: '#E0F7FA' 
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#005082', 
+                                font: {
+                                    size: 14,
+                                    weight: '600',
+                                    family: 'Inter, sans-serif'
+                                }
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Final Take-Home Cash Comparison',
+                            color: '#005082',
+                            font: {
+                                size: 18,
+                                weight: '700',
+                                family: 'Inter, sans-serif'
+                            },
+                            padding: {
+                                bottom: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#005082',
+                            titleFont: {
+                                size: 16,
+                                weight: '700',
+                                family: 'Inter, sans-serif'
+                            },
+                            bodyFont: {
+                                size: 14,
+                                family: 'Inter, sans-serif'
+                            },
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(context.parsed.y);
+                                    }
+                                    return label;
+                                },
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, chartConfig);
+        });
+    </script>
+
+</body>
+</html>
